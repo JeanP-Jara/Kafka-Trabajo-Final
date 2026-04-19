@@ -11,7 +11,7 @@ import org.springframework.kafka.support.serializer.JsonSerde;
 import org.springframework.stereotype.Component;
 
 import lombok.extern.log4j.Log4j2;
-import java.util.Collections;
+//import java.util.Collections;
 
 @Log4j2
 @Component
@@ -22,7 +22,7 @@ public class PaymentTopology {
     @Autowired
     void streams(StreamsBuilder streamsBuilder) {
         JsonSerde<PaymentRequest> paymentSerde = new JsonSerde<>(PaymentRequest.class);
-        paymentSerde.configure(Collections.singletonMap("spring.json.trusted.packages", "*"), false);
+        paymentSerde.configure(java.util.Map.of("spring.json.trusted.packages", "*", "spring.json.use.type.headers", false), false);
 
         KStream<String, PaymentRequest> stream = streamsBuilder.stream("payments", 
                 Consumed.with(Serdes.String(), paymentSerde));
