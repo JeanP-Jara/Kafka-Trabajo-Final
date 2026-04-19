@@ -22,7 +22,7 @@ public class PaymentTopology {
     @Autowired
     void streams(StreamsBuilder streamsBuilder) {
         JsonSerde<PaymentRequest> paymentSerde = new JsonSerde<>(PaymentRequest.class);
-        paymentSerde.configure(java.util.Map.of("spring.json.trusted.packages", "*", "spring.json.use.type.headers", false), false);
+        paymentSerde.configure(Collections.singletonMap("spring.json.trusted.packages", "*"), false);
 
         KStream<String, PaymentRequest> stream = streamsBuilder.stream("payments", 
                 Consumed.with(Serdes.String(), paymentSerde));
