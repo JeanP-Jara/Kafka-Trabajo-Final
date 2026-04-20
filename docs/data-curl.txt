@@ -2,7 +2,7 @@
 
 ### Enviar Abono
 
-curl -i -X POST -H "Content-Type: application/json" http://13.59.156.247:8080/api/v1/payments -d "{
+curl -i -X POST -H "Content-Type: application/json" http://52.14.128.218:8080/api/v1/payments -d "{
     \"timestamp\": 1713562800,
     \"card_id\": \"12345678\",
     \"amount\": 1000.0,
@@ -13,7 +13,7 @@ curl -i -X POST -H "Content-Type: application/json" http://13.59.156.247:8080/ap
 
 ### Enviar Consumo
 
-curl -i -X POST -H "Content-Type: application/json" http://13.59.156.247:8080/api/v1/payments -d "{
+curl -i -X POST -H "Content-Type: application/json" http://52.14.128.218:8080/api/v1/payments -d "{
     \"timestamp\": 1713563000,
     \"card_id\": \"12345678\",
     \"amount\": 200.50,
@@ -24,7 +24,7 @@ curl -i -X POST -H "Content-Type: application/json" http://13.59.156.247:8080/ap
 
 ### Enviar otro Abono (Tarjeta diferente)
 
-curl -i -X POST -H "Content-Type: application/json" http://13.59.156.247:8080/api/v1/payments -d "{
+curl -i -X POST -H "Content-Type: application/json" http://52.14.128.218:8080/api/v1/payments -d "{
     \"timestamp\": 1713563200,
     \"card_id\": \"87654321\",
     \"amount\": 500.0,
@@ -37,7 +37,7 @@ curl -i -X POST -H "Content-Type: application/json" http://13.59.156.247:8080/ap
 
 ### Consultar todos los balances
 
-curl -i http://13.59.156.247:8081/api/v1/search
+curl -i http://52.14.128.218:8081/api/v1/search
 
 ------------------------------------------------------------
 
@@ -45,15 +45,15 @@ curl -i http://13.59.156.247:8081/api/v1/search
 
 Simulación de flujo completo:
 
-curl -X POST -H "Content-Type: application/json" -d "{\"timestamp\":1713565000,\"card_id\":\"99990001\",\"amount\":1000.0,\"type\":\"A\"}" http://13.59.156.247:8080/api/v1/payments
+curl -X POST -H "Content-Type: application/json" -d "{\"timestamp\":1713565000,\"card_id\":\"99990001\",\"amount\":1000.0,\"type\":\"A\"}" http://52.14.128.218:8080/api/v1/payments
 
-curl -X POST -H "Content-Type: application/json" -d "{\"timestamp\":1713565005,\"card_id\":\"99990001\",\"amount\":100.0,\"type\":\"C\"}" http://13.59.156.247:8080/api/v1/payments
+curl -X POST -H "Content-Type: application/json" -d "{\"timestamp\":1713565005,\"card_id\":\"99990001\",\"amount\":100.0,\"type\":\"C\"}" http://52.14.128.218:8080/api/v1/payments
 
-curl -X POST -H "Content-Type: application/json" -d "{\"timestamp\":1713565010,\"card_id\":\"99990001\",\"amount\":50.0,\"type\":\"C\"}" http://13.59.156.247:8080/api/v1/payments
+curl -X POST -H "Content-Type: application/json" -d "{\"timestamp\":1713565010,\"card_id\":\"99990001\",\"amount\":50.0,\"type\":\"C\"}" http://52.14.128.218:8080/api/v1/payments
 
 # Consulta final
 
-curl http://13.59.156.247:8081/api/v1/search
+curl http://52.14.128.218:8081/api/v1/search
 
 ------------------------------------------------------------
 
@@ -61,7 +61,7 @@ curl http://13.59.156.247:8081/api/v1/search
 
 Abrir en navegador:
 
-http://13.59.156.247:9000
+http://52.14.128.218:9000
 
 Permite:
 - Ver tópico "payments"
